@@ -1,0 +1,55 @@
+:root { --night:#211b47; --lift:#352d69; --line:#5a5096; --pale:#f3effc; --mute:#bdb4e0; --sun:#ffc24a; --teal:#5fd0c5; --bad:#ff8a9a; --show:"Marcellus",serif }
+* { box-sizing:border-box; margin:0 }
+[hidden] { display:none !important }
+html,body { height:100%; overflow:hidden; background:#5268ab; color:#fff; font:16px/1.5 "Hanken Grotesk Variable",system-ui,sans-serif; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent }
+#sky,#view { position:fixed; inset:0; width:100%; height:100% } #view { touch-action:none; display:block }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; min-height:44px; touch-action:manipulation }
+:focus-visible { outline:2px solid var(--sun); outline-offset:3px } button:disabled { opacity:.45; cursor:default }
+h1,h2 { font-family:var(--show); font-weight:400; line-height:1.05 }
+
+#top { position:fixed; inset:0 0 auto; padding:calc(20px + env(safe-area-inset-top)) 28px 0; display:flex; justify-content:space-between; gap:24px; pointer-events:none }
+#top h2 { font-size:36px } #top p { max-width:46ch; margin-top:6px }
+#top nav { display:flex; gap:6px; pointer-events:auto; align-self:flex-start; white-space:nowrap } #top nav button { padding:0 10px } #top nav button:hover { text-decoration:underline; text-underline-offset:5px }
+
+#dock { position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(1060px,calc(100% - 32px)); display:grid; grid-template-columns:minmax(150px,auto) 1fr auto; gap:8px 26px; align-items:center; background:var(--night); padding:10px 22px 14px; border-radius:20px }
+#bar { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px }
+#status { font-size:18px; font-weight:600; line-height:1.3 } #status.bad { color:var(--bad) }
+#remove { flex:none; padding:0 14px; background:var(--lift); border-radius:10px } #remove:hover { background:#443a80 }
+#pieces { display:flex; gap:8px; align-items:flex-end }
+#pieces button { width:48px; height:78px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:7px; border-radius:10px; background:var(--lift); touch-action:none }
+#pieces button i { width:20px; height:17px; background:var(--teal); margin-top:2px } #pieces button i:first-child { clip-path:polygon(50% 0,100% 45%,100% 100%,0 100%,0 45%); height:22px }
+#pieces button.used { background:none; box-shadow:inset 0 0 0 1.5px var(--line) } #pieces button.used i { background:var(--line) }
+#pieces button.held { background:var(--sun) } #pieces button.held i { background:var(--night) } #pieces button:hover:not(.held):not(.used) { background:#443a80 }
+#dial text { fill:#bdb4e0; font-size:14px; font-weight:600 } #dial text.on { fill:var(--sun); font-weight:800 }
+#dial { position:relative; height:110px; cursor:pointer; touch-action:none; border-radius:12px } #dial svg { width:100%; height:100%; overflow:visible; display:block }
+#acts { display:grid; grid-template-columns:auto auto; gap:2px 6px } #run { grid-column:1/3; background:var(--sun); color:var(--night); font-weight:700; border-radius:12px; padding:0 24px; min-height:50px } #run:hover { background:#ffd47d }
+#hint:hover,#clear:hover { text-decoration:underline; text-underline-offset:5px }
+
+#labels span { position:fixed; left:0; top:0; font-weight:700; font-size:13px; line-height:1; white-space:nowrap; background:var(--night); color:#fff; padding:5px 8px; border-radius:9px; pointer-events:none }
+
+#cover { position:fixed; left:clamp(24px,6vw,96px); top:clamp(28px,8vh,84px); max-width:36ch; font-size:19px }
+#cover h1 { font-size:clamp(58px,7.6vw,124px); letter-spacing:-.025em; margin-left:-.04em; white-space:nowrap } #cover p { margin:18px 0 22px; max-width:31ch }
+#cover button,#card button { background:var(--sun); color:var(--night); font-weight:700; border-radius:12px; min-height:54px; padding:0 34px; font-size:18px } #cover button:hover,#card button:hover { background:#ffd47d }
+#card { position:fixed; left:50%; bottom:calc(30px + env(safe-area-inset-bottom)); transform:translateX(-50%); text-align:center; width:min(440px,calc(100% - 40px)) } #card h2 { font-size:56px } #card p { margin:8px 0 18px; font-size:18px }
+
+dialog { margin:auto; border:0; border-radius:20px; background:var(--night); color:#fff; padding:28px; width:min(620px,calc(100% - 28px)); max-height:86vh; overflow:auto } dialog::backdrop { background:rgba(20,16,50,.55) }
+dialog h2 { font-size:34px; margin-bottom:16px } dialog ol { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:8px; margin-bottom:14px }
+dialog ol button { width:100%; text-align:left; padding:8px 14px; background:var(--lift); border-radius:10px; display:flex; gap:10px; align-items:baseline } dialog ol button:hover { background:#443a80 } dialog ol b { font:400 20px var(--show); min-width:1.4em; color:var(--mute) } dialog ol button.done b { color:var(--sun) } dialog #shut { text-decoration:underline; text-underline-offset:5px }
+
+#guide dl { display:grid; gap:12px } #guide dl div { display:grid; grid-template-columns:52px 1fr; gap:14px; align-items:center } #guide dd { margin:0; line-height:1.4 }
+.g { width:48px; height:48px; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:18px; border-radius:7px }
+.g.flame { background:#ff6a22; border-radius:4px 60% 50% 60%; transform:rotate(45deg) scale(.62) } .g.ring { border:4px solid #ff6a22; border-radius:50%; background:#fff3ea; color:var(--night) } .g.shade { background:#6a5fb0 } .g.hit { background:#ff6a22; color:var(--night); box-shadow:inset 0 0 0 3px #fff } .g.bad { background:#d6143e } .g.sun { background:var(--sun); border-radius:50%; transform:scale(.62) }
+.foot { display:flex; gap:18px; margin-top:20px } #gotit { background:var(--sun); color:var(--night); font-weight:700; border-radius:12px; padding:0 26px; min-height:50px } #sound { text-decoration:underline; text-underline-offset:5px }
+
+@media (max-width:820px) {
+  #top { padding:calc(8px + env(safe-area-inset-top)) 16px 0; display:grid; grid-template-columns:1fr auto; gap:0 10px } #top > div { display:contents } #top p { grid-row:2; grid-column:1/3; margin:0 } #top nav { grid-row:1; grid-column:2 } #top h2 { font-size:27px; align-self:center } #top p { font-size:16px; line-height:1.35 } #top nav { gap:0; margin-right:-8px }
+  #dock { grid-template-columns:1fr auto; gap:6px 12px; padding:8px 14px 4px; width:calc(100% - 16px); bottom:calc(8px + env(safe-area-inset-bottom)) } #dial { grid-row:3; grid-column:1/3; margin:0 -6px }
+  #status { font-size:16px } #pieces { gap:6px } #pieces button { width:44px; height:72px } #run { padding:0 18px } #cover { right:24px } #cover p { font-size:17px }
+  dialog { padding:20px } #guide dd { font-size:15px }
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #top { padding:calc(6px + env(safe-area-inset-top)) 388px 0 calc(16px + env(safe-area-inset-left)); display:flex } #top > div { display:block } #top p { display:none } #top h2 { font-size:24px; line-height:44px; margin:0; white-space:nowrap }
+  #dock { left:auto; right:calc(8px + env(safe-area-inset-right)); transform:none; width:364px; bottom:8px; grid-template-columns:1fr auto; gap:6px 12px; padding:8px 14px 4px } #dial { grid-row:3; grid-column:1/3; margin:0 -6px }
+  #status { font-size:16px } #pieces { gap:6px } #pieces button { width:42px; height:72px } #run { padding:0 18px }
+  #cover h1 { font-size:58px } #cover p { font-size:15px; margin:8px 0 12px } #card { bottom:10px; left:auto; right:30px; transform:none; width:320px }
+}

@@ -1,0 +1,7 @@
+let ac, on = true
+export const setSound = v => { on = v }
+export const wake = () => { try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume() } catch { ac = null } }
+function note(f, len, vol, delay = 0, type = 'sine') { if (!ac || !on) return; const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0005, t + len); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + len) }
+function hiss(len, vol) { if (!ac || !on) return; const b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 2; const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'highpass'; f.frequency.value = 3200; g.gain.value = vol; s.connect(f).connect(g).connect(ac.destination); s.start() }
+const scale = [262, 294, 330, 392, 440, 523, 587, 659, 784, 880]
+export const sfx = { step: i => note(scale[i], .5, .07), place: () => { note(196, .25, .16, 0, 'triangle'); note(392, .18, .06, .02) }, lift: () => note(330, .14, .07, 0, 'triangle'), cool: () => hiss(.35, .16), out: () => { hiss(.7, .28); note(156, .5, .1) }, bad: () => { note(185, .5, .14, 0, 'triangle'); note(139, .7, .14, .14, 'triangle') }, win: () => [523, 659, 784, 1047, 1319].forEach((f, i) => note(f, 1.4, .09, i * .13)) }

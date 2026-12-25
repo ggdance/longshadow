@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Longshadow</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="view" aria-label="Puzzle board"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header id="top" hidden>
+  <div><h2 id="name"></h2><p id="note"></p></div>
+  <nav><button id="help" type="button">Help</button><button id="levels" type="button">Levels</button></nav>
+</header>
+<section id="dock" hidden>
+  <div id="bar"><p id="status" aria-live="polite"></p><button id="remove" type="button" hidden>Remove tower</button></div>
+  <div id="pieces" role="group" aria-label="Towers"></div>
+  <div id="dial" role="slider" tabindex="0" aria-label="Time of day" aria-valuemin="1" aria-valuemax="10"></div>
+  <div id="acts"><button id="run" type="button">Run the day</button><button id="hint" type="button">Hint</button><button id="clear" type="button">Clear</button></div>
+</section>
+<section id="cover">
+  <h1>Longshadow</h1>
+  <p>Fire is walking toward the last of the snow. Set your towers, turn the sun, and put it out with shade.</p>
+  <button id="begin" type="button">Play</button>
+</section>
+<section id="card" hidden></section>
+<dialog id="picker"><h2>Levels</h2><ol></ol><button type="button" id="shut">Back to the puzzle</button></dialog>
+<dialog id="guide"><h2>How it works</h2>
+  <dl>
+    <div><dt><i class="g flame"></i></dt><dd>Each step an ember moves one tile along the pale path. The dots above it are how many steps of shade it still needs.</dd></div>
+    <div><dt><i class="g ring">4</i></dt><dd>A number in a ring: the ember stands here at step 4. Tap another ember to see its steps.</dd></div>
+    <div><dt><i class="g shade">3&ndash;4</i></dt><dd>A dark tile: the shadow of your tower falls here at steps 3 and 4.</dd></div>
+    <div><dt><i class="g hit">4</i></dt><dd>A bright tile: shadow and ember meet here at step 4, so the ember loses one dot.</dd></div>
+    <div><dt><i class="g bad">&#10005;</i></dt><dd>A red tile: the shadow would wilt a sunflower. Move the tower.</dd></div>
+    <div><dt><i class="g sun"></i></dt><dd>Drag the sun to look at any step. The small mark under each number shows which way shadows point, and how long they are.</dd></div>
+  </dl>
+  <div class="foot"><button type="button" id="gotit">Got it</button><button type="button" id="sound">Sound on</button></div></dialog>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
