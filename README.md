@@ -30,6 +30,18 @@ Open [localhost:5211](http://127.0.0.1:5211/) in a browser with WebGL 2.
 - `npm test` checks the rules and all 15 levels.
 - `npm run package` builds `dist/Longshadow.html` with the game, fonts and license notices. Open it directly to play offline.
 
+## Making levels
+
+Levels 2 to 15 were found by search. `tools/gen.mjs` generates candidate puzzles for one difficulty tier (`a` to `h`) and writes them to `tools/out/`, which is not checked in. `tools/pick.mjs` then takes the best candidates from tiers `a` to `g` and rewrites `src/levels.js`.
+
+```sh
+for tier in a b c d e f g; do node tools/gen.mjs $tier 45 0; done   # tier, seconds, seed
+node tools/pick.mjs
+npm test
+```
+
+The search is time-boxed, so a new run gives a different set of levels.
+
 ## License
 
 [MIT](LICENSE). [Third-party notices](licenses/) cover Three.js, Marcellus and Hanken Grotesk.

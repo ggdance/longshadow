@@ -46,7 +46,7 @@ function load(i) {
   for (const c of new Set(lv.embers.map(e => e.path.at(-1)))) { const o = snow(); o.position.copy(at(c)); world.add(o) }
   lv.embers.forEach((e, i) => {
     const o = ember(colorOf(e, i), e.heat); world.add(o); const el = document.createElement('span'); $('labels').append(el)
-    // 出场前在板外等
+    // Waits off the board until its start step
     const a = at(e.path[0]), [x, y] = xy(e.path[0]), [bx, by] = xy(e.path[1]), out = a.clone(), off = i && lv.embers.slice(0, i).filter(q => q.path[0] === e.path[0]).length
     if (x === 0 && bx >= x && (bx > x || (y > 0 && y < N - 1))) out.x -= 1; else if (x === N - 1 && (bx < x || (y > 0 && y < N - 1))) out.x += 1; else out.z += y === 0 ? -1 : 1
     if (off) out.x === a.x ? out.x += off * .85 : out.z += off * .85

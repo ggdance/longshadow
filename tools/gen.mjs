@@ -1,7 +1,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs'
 import { N, id, xy, solve, simulate, where, shadow } from '../src/core.js'
 const [, , slot, secs = '45', seed = '0'] = process.argv
-// 每一档的配方：火苗数、热量、塔、花、石头、是否有快火苗
+// Recipe for each tier: ember count, heat, towers, flowers, stones, whether there is a fast spark
 const SPEC = {
   a: { e: 1, heat: [2, 2], pieces: [[2], [1]], fl: [0, 1], st: 0, max: 3 },
   b: { e: 1, heat: [3, 4], pieces: [[1, 1], [2, 1]], fl: [1, 2], st: 0, max: 2 },
@@ -46,18 +46,18 @@ while (Date.now() < end) {
   if (free.length < 24) continue
   const lv = { embers, flowers: [], stones: [], pieces: pick(SPEC.pieces) }
   for (let i = 0; i < SPEC.st; i++) lv.stones.push({ cell: take(), h: ri(1, 2) })
-  // 先随机定一个答案，按它给热量、种花，再看是不是只有这一个解
+  // Pick a random answer first, set heat and plant flowers to fit it, then check it is the only solution
   const ans = lv.pieces.map(h => ({ cell: take(), h })); const sim = simulate({ ...lv, embers: embers.map(e => ({ ...e, heat: 99 })) }, ans)
   const hits = embers.map((_, i) => sim.days.filter(d => d.hit[i]).length); if (hits.some(h => h < SPEC.heat[0])) continue
   embers.forEach((e, i) => { e.heat = Math.min(hits[i], 5) })
   const dark = new Set(sim.days.flatMap(d => [...d.dark])), ok = free.filter(c => !dark.has(c)); const nf = ri(...SPEC.fl); if (ok.length < nf) continue
-  for (let i = 0; i < nf; i++) { // 每朵花都挑能排除最多假解的位置
+  for (let i = 0; i < nf; i++) { // Put each flower where it rules out the most false solutions
     let best = null, bs = 1e9
     for (let k = 0; k < 4; k++) { const c = pick(ok); if (lv.flowers.includes(c)) continue; const n = solve({ ...lv, flowers: [...lv.flowers, c] }, LIM).sols.length; if (n < bs) { bs = n; best = c } }
     if (best === null) break; lv.flowers.push(best); if (bs <= SPEC.max && i + 1 >= SPEC.fl[0]) break
   }
   if (lv.flowers.length < SPEC.fl[0] || solve(lv, SPEC.max + 1).sols.length > SPEC.max) continue
-  // 每朵花都得有用；去掉它解应当变多
+  // Every flower has to matter: removing it should allow more solutions
   lv.flowers = lv.flowers.filter(f => SPEC.max > 1 || solve({ ...lv, flowers: lv.flowers.filter(g => g !== f) }, 2).sols.length > 1)
   const r = solve(lv); if (!r.sols.length || r.sols.length > SPEC.max || ('cdefgh'.includes(slot) && !lv.flowers.length)) continue
   const share = r.sols[0].filter(p => embers.filter((e, i) => { for (let t = 0; t < 10; t++) { const w = where(e, t); if (w >= 0 && shadow(p.cell, p.h, t).includes(w)) return true } }).length > 1).length

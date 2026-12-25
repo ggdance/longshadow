@@ -15,7 +15,7 @@ export function board(lv) {
     const p = at(c), k = (c * 7919 % 13) / 13, col = path.has(c) ? '#fff3ea' : ['#eccbd6', '#efd0d8', '#e9c6d4'][Math.floor(k * 3)]
     const t = m3(tileGeo, mat(col, { flatShading: false }), p.x, -.17, p.z); t.userData.cell = c; tiles.push(t); g.add(t)
   }
-  // 盐层：板子下面的岩层
+  // Salt layers: the rock strata under the board
   ;[['#c98fab', 7.02, .34, -.5], ['#9d6b9c', 6.8, .42, -.88], ['#6f4d8a', 6.35, .5, -1.32]].forEach(([c, w, h, y]) => g.add(m3(new RoundedBoxGeometry(w, h, w, 3, .09), mat(c, { flatShading: false }), 0, y, 0)))
   return { g, tiles }
 }
@@ -67,7 +67,7 @@ export function tileMark(text, kind, color = '') {
   })()
   const o = new THREE.Mesh(markGeo, m); o.renderOrder = 2; o.userData.keep = true; return o
 }
-// ── 天光。每个时刻的太阳方向与格子影子严格对应 ──
+// ── Daylight. At every step the sun direction matches the grid shadows exactly ──
 const vec = SUN.map(([dx, dy, k]) => new THREE.Vector3(-dx, k === 2 ? .325 : .6, -dy)) // drop per tile, so shadow tips land on tile edges
 const key = [[0, '#ffb68c', 4.6, '#a9b0ee', 2.1], [1.5, '#ffdcb8', 4.6, '#bcc6f4', 2.2], [4.5, '#fff6e6', 4.7, '#c6d6fb', 2.3], [7.5, '#ffd3a0', 4.6, '#bdb2f0', 2.1], [9, '#ff9a72', 4.5, '#9a8be0', 1.9], [10, '#8fa2ff', .9, '#5a54a8', 1.7]]
 const skies = [[0, '#5a6db3', '#f7b7a3'], [1.5, '#4a80b8', '#f6d9c8'], [4.5, '#2f7cae', '#c9ebee'], [7.5, '#5169ad', '#f8d2ac'], [9, '#4d3f8c', '#f58d78'], [10, '#14122f', '#3f3878']]
